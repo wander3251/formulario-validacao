@@ -18,6 +18,74 @@
     <title>Formulário com Validação | Programa Trilhas</title>
   </head>
   <body>
-    <!-- O conteúdo do formulário será desenvolvido na próxima etapa. -->
+    <main class="pagina-inscricao">
+      <section class="secao-formulario" aria-labelledby="titulo-inscricao">
+        <header class="cabecalho-formulario">
+          <h1 id="titulo-inscricao">Formulário de inscrição</h1>
+          <p>Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.</p>
+        </header>
+
+        <form id="formulario-inscricao" class="formulario-inscricao">
+          <fieldset class="dados-participante">
+            <legend>Informações do participante</legend>
+
+            <div class="campo-formulario">
+              <label for="nome-completo">Nome completo</label>
+              <input id="nome-completo" name="nome-completo" type="text" autocomplete="name" />
+            </div>
+
+            <div class="campo-formulario">
+              <label for="data-nascimento">Data de nascimento</label>
+              <input id="data-nascimento" name="data-nascimento" type="date" autocomplete="bday" aria-describedby="erro-data-nascimento" />
+              <p id="erro-data-nascimento" class="mensagem-erro" hidden></p>
+            </div>
+
+            <div class="campo-formulario">
+              <label for="cpf">CPF</label>
+              <input id="cpf" name="cpf" type="text" inputmode="numeric" aria-describedby="erro-cpf" />
+              <p id="erro-cpf" class="mensagem-erro" hidden></p>
+            </div>
+
+            <div class="campo-formulario">
+              <label for="sexo">Sexo</label>
+              <select id="sexo" name="sexo">
+                <option value="" selected>Selecione</option>
+                <option value="feminino">Feminino</option>
+                <option value="masculino">Masculino</option>
+                <option value="outro">Outro</option>
+                <option value="nao-informar">Prefiro não informar</option>
+              </select>
+            </div>
+
+            <div class="campo-formulario">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" aria-describedby="erro-email" />
+              <p id="erro-email" class="mensagem-erro" hidden>Insira um e-mail válido</p>
+            </div>
+
+            <div class="campo-formulario">
+              <label for="telefone">Telefone</label>
+              <input id="telefone" name="telefone" type="tel" autocomplete="tel" aria-describedby="erro-telefone" />
+              <p id="erro-telefone" class="mensagem-erro" hidden>Insira um número de telefone válido</p>
+            </div>
+          </fieldset>
+
+          <div class="aceite-termos">
+            <input id="aceite-termos" name="aceite-termos" type="checkbox" />
+            <label for="aceite-termos">Declaro que li e concordo com os <span class="destaque-termos">Termos e Condições</span> e com a <span class="destaque-termos">Política de Privacidade</span>.</label>
+          </div>
+
+          <div class="acoes-formulario">
+            <button type="reset" id="cancelar-inscricao">Cancelar</button>
+            <button type="button" id="fazer-inscricao">Fazer inscrição</button>
+          </div>
+        </form>
+      </section>
+
+      <aside class="painel-institucional" aria-label="Programa Trilhas">
+        <img class="ilustracao-institucional" src="assets/illustration.svg" alt="Pessoa estudando com um computador, sentada sobre livros, ao lado de materiais escolares." />
+        <img class="logo-institucional" src="assets/logo.png" alt="Logomarcas Trilhas e Inova Maranhão" />
+      </aside>
+    </main>
   </body>
 </html>
