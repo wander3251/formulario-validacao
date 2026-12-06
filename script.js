@@ -83,6 +83,7 @@ function configurarValidacao(campo, mensagem, validar, usarChange = false) {
       erroIdentificado = true;
     }
     atualizarErro(campo, mensagem, valido);
+    return valido;
   }
 
   campo.addEventListener("blur", verificar);
@@ -103,15 +104,17 @@ function configurarValidacao(campo, mensagem, validar, usarChange = false) {
     campo.classList.remove("campo-invalido");
     campo.removeAttribute("aria-invalid");
   });
+
+  return { campo, verificar };
 }
 
-configurarValidacao(
+const validacaoTelefone = configurarValidacao(
   document.getElementById("telefone"),
   document.getElementById("erro-telefone"),
   validarTelefone
 );
 
-configurarValidacao(
+const validacaoEmail = configurarValidacao(
   document.getElementById("email"),
   document.getElementById("erro-email"),
   validarEmail
@@ -119,7 +122,7 @@ configurarValidacao(
 
 const mensagemErroCPF = document.getElementById("erro-cpf");
 mensagemErroCPF.textContent = "Insira um CPF válido";
-configurarValidacao(
+const validacaoCPF = configurarValidacao(
   document.getElementById("cpf"),
   mensagemErroCPF,
   validarCPF
@@ -127,9 +130,34 @@ configurarValidacao(
 
 const mensagemErroDataNascimento = document.getElementById("erro-data-nascimento");
 mensagemErroDataNascimento.textContent = "Insira uma data de nascimento válida";
-configurarValidacao(
+const validacaoDataNascimento = configurarValidacao(
   document.getElementById("data-nascimento"),
   mensagemErroDataNascimento,
   validarDataNascimento,
   true
 );
+
+// A ordem acompanha a posição dos campos no formulário.
+const validacoes = [validacaoDataNascimento, validacaoCPF, validacaoEmail, validacaoTelefone];
+
+function validarFormulario() {
+  let primeiroInvalido = null;
+
+  for (const validacao of validacoes) {
+    if (!validacao.verificar() && !primeiroInvalido) {
+      primeiroInvalido = validacao.campo;
+    }
+  }
+
+  if (primeiroInvalido) {
+    primeiroInvalido.focus();
+  }
+}
+
+document.getElementById("fazer-inscricao").addEventListener("click", validarFormulario);
+
+// Bloqueia o envio nativo, inclusive quando acionado pelo teclado.
+document.getElementById("formulario-inscricao").addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  validarFormulario();
+});
