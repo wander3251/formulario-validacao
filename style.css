@@ -178,6 +178,7 @@ body {
   color: var(--semantic-error);
   font-size: 14px;
   line-height: 20px;
+  overflow-wrap: anywhere;
 }
 
 /* Aceite e ações */
@@ -272,4 +273,74 @@ body {
 .logo-institucional {
   width: min(100%, 212px);
   height: auto;
+}
+
+/* Tablet: mantém as duas colunas com espaços mais compactos. */
+@media (max-width: 1024px) {
+  .secao-formulario {
+    padding: 48px 32px;
+  }
+
+  .painel-institucional {
+    padding: 24px;
+  }
+
+  .ilustracao-institucional {
+    width: min(100%, 360px);
+  }
+
+  .logo-institucional {
+    width: min(100%, 190px);
+  }
+}
+
+/* Mobile: painel compacto acima do formulário. */
+@media (max-width: 768px) {
+  .pagina-inscricao {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .painel-institucional {
+    position: static;
+    grid-row: 1;
+    height: auto;
+    padding: 24px;
+  }
+
+  .ilustracao-institucional {
+    display: none;
+  }
+
+  .secao-formulario {
+    grid-row: 2;
+    padding: 32px 24px 48px;
+  }
+
+  .formulario-inscricao {
+    margin-top: 32px;
+  }
+
+  .aceite-termos {
+    margin-top: 32px;
+  }
+
+  .acoes-formulario {
+    margin-top: 40px;
+  }
+}
+
+/* Em telas estreitas, as ações ocupam toda a largura. */
+@media (max-width: 480px) {
+  .secao-formulario {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .acoes-formulario {
+    flex-direction: column;
+  }
+
+  .acoes-formulario button {
+    width: 100%;
+  }
 }
