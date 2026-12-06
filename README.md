@@ -2,6 +2,10 @@
 
 Projeto educacional do Desafio 2 do Programa Trilhas. O objetivo é construir um formulário de inscrição responsivo e praticar a validação de dados no navegador, tomando o layout do Figma como referência visual.
 
+**[Acessar a demonstração online](https://wander3251.github.io/formulario-validacao/)**
+
+O projeto está hospedado no GitHub Pages. Para abrir o formulário, acesse o link acima diretamente em um navegador com JavaScript habilitado. A publicação e o acesso à página, ao CSS, ao JavaScript e às imagens foram verificados por respostas HTTP 200.
+
 O formulário não possui backend, não armazena dados e não realiza inscrições reais. As validações dependem de JavaScript habilitado.
 
 ## Funcionalidades
