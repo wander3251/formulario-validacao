@@ -41,6 +41,32 @@ function validarCPF(valor) {
     calcularDigito(10) === Number(digitos[10]);
 }
 
+function validarDataNascimento(valor) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(valor)) {
+    return false;
+  }
+
+  const [ano, mes, dia] = valor.split("-").map(Number);
+  if (ano === 0 || mes < 1 || mes > 12 || dia < 1) {
+    return false;
+  }
+
+  // Um ano é bissexto quando é divisível por 4, exceto séculos não divisíveis por 400.
+  const bissexto = ano % 4 === 0 && (ano % 100 !== 0 || ano % 400 === 0);
+  const diasPorMes = [31, bissexto ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  if (dia > diasPorMes[mes - 1]) {
+    return false;
+  }
+
+  // Compara componentes locais, sem converter a data informada para UTC.
+  const hoje = new Date();
+  const anoAtual = hoje.getFullYear();
+  const mesAtual = hoje.getMonth() + 1;
+  const diaAtual = hoje.getDate();
+  return ano < anoAtual ||
+    (ano === anoAtual && (mes < mesAtual || (mes === mesAtual && dia <= diaAtual)));
+}
+
 // Centraliza a apresentação para reutilização nas próximas validações.
 function atualizarErro(campo, mensagem, valido) {
   mensagem.hidden = valido;
@@ -48,7 +74,7 @@ function atualizarErro(campo, mensagem, valido) {
   campo.setAttribute("aria-invalid", String(!valido));
 }
 
-function configurarValidacao(campo, mensagem, validar) {
+function configurarValidacao(campo, mensagem, validar, usarChange = false) {
   let erroIdentificado = false;
 
   function verificar() {
@@ -60,11 +86,16 @@ function configurarValidacao(campo, mensagem, validar) {
   }
 
   campo.addEventListener("blur", verificar);
-  campo.addEventListener("input", () => {
+  function atualizarAposErro() {
     if (erroIdentificado) {
       verificar();
     }
-  });
+  }
+
+  campo.addEventListener("input", atualizarAposErro);
+  if (usarChange) {
+    campo.addEventListener("change", atualizarAposErro);
+  }
 
   campo.form.addEventListener("reset", () => {
     erroIdentificado = false;
@@ -92,4 +123,13 @@ configurarValidacao(
   document.getElementById("cpf"),
   mensagemErroCPF,
   validarCPF
+);
+
+const mensagemErroDataNascimento = document.getElementById("erro-data-nascimento");
+mensagemErroDataNascimento.textContent = "Insira uma data de nascimento válida";
+configurarValidacao(
+  document.getElementById("data-nascimento"),
+  mensagemErroDataNascimento,
+  validarDataNascimento,
+  true
 );
