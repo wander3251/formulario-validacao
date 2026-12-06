@@ -1,3 +1,4 @@
+/* Cores e fundamentos */
 :root {
   --brand-light: #f67841;
   --brand-mid: #f3541c;
@@ -69,4 +70,277 @@ body {
   font-family: "Poppins", sans-serif;
   color: var(--text-primary);
   background-color: var(--surface-primary);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Estrutura principal */
+.pagina-inscricao {
+  display: grid;
+  grid-template-columns: minmax(0, 51.25fr) minmax(0, 48.75fr);
+  align-items: start;
+  min-height: 100vh;
+}
+
+.secao-formulario {
+  min-width: 0;
+  padding: 64px;
+  background-color: var(--surface-primary);
+}
+
+.cabecalho-formulario h1 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.cabecalho-formulario p {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Campos do formulário */
+.formulario-inscricao {
+  margin-top: 48px;
+}
+
+.dados-participante {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dados-participante legend {
+  width: 100%;
+  margin-bottom: 24px;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.campo-formulario label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.campo-formulario input,
+.campo-formulario select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 15px;
+  border: 1px solid var(--stroke-default);
+  border-radius: 8px;
+  color: var(--text-primary);
+  background-color: var(--surface-primary);
+  font-size: 16px;
+}
+
+.campo-formulario input:hover,
+.campo-formulario select:hover {
+  border-color: var(--text-tertiary);
+}
+
+.campo-formulario input:focus-visible,
+.campo-formulario select:focus-visible {
+  border-color: var(--stroke-highlight);
+  outline: 2px solid var(--surface-secondary);
+  outline-offset: 1px;
+}
+
+/* Estados de erro para a futura validação */
+.campo-formulario .campo-invalido,
+.campo-formulario [aria-invalid="true"],
+.campo-formulario .campo-invalido:hover,
+.campo-formulario [aria-invalid="true"]:hover {
+  border-color: var(--semantic-error);
+}
+
+.campo-formulario .campo-invalido:focus-visible,
+.campo-formulario [aria-invalid="true"]:focus-visible {
+  outline-color: var(--semantic-error);
+}
+
+.mensagem-erro {
+  margin-top: 4px;
+  color: var(--semantic-error);
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+/* Aceite e ações */
+.aceite-termos {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 48px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.aceite-termos input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--brand-dark);
+  cursor: pointer;
+}
+
+.aceite-termos input:focus-visible,
+.acoes-formulario button:focus-visible {
+  outline: 2px solid var(--brand-mid);
+  outline-offset: 3px;
+}
+
+.destaque-termos {
+  color: var(--text-highlight);
+  font-weight: 500;
+}
+
+.acoes-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 64px;
+}
+
+.acoes-formulario button {
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--brand-dark);
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+#cancelar-inscricao {
+  color: var(--brand-dark);
+  background-color: var(--surface-primary);
+}
+
+#cancelar-inscricao:hover {
+  background-color: var(--surface-secondary);
+}
+
+#fazer-inscricao {
+  color: var(--surface-primary);
+  background-color: var(--brand-dark);
+}
+
+#fazer-inscricao:hover {
+  border-color: var(--brand-mid);
+  background-color: var(--brand-mid);
+}
+
+/* Painel institucional */
+.painel-institucional {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 12vh, 100px);
+  min-width: 0;
+  height: 100vh;
+  padding: 32px;
+  background-color: var(--brand-blue);
+}
+
+.ilustracao-institucional {
+  width: min(100%, 434px);
+  max-height: 60vh;
+  object-fit: contain;
+}
+
+.logo-institucional {
+  width: min(100%, 212px);
+  height: auto;
+}
+
+/* Tablet: mantém as duas colunas com espaços mais compactos. */
+@media (max-width: 1024px) {
+  .secao-formulario {
+    padding: 48px 32px;
+  }
+
+  .painel-institucional {
+    padding: 24px;
+  }
+
+  .ilustracao-institucional {
+    width: min(100%, 360px);
+  }
+
+  .logo-institucional {
+    width: min(100%, 190px);
+  }
+}
+
+/* Mobile: painel compacto acima do formulário. */
+@media (max-width: 768px) {
+  .pagina-inscricao {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .painel-institucional {
+    position: static;
+    grid-row: 1;
+    height: auto;
+    padding: 24px;
+  }
+
+  .ilustracao-institucional {
+    display: none;
+  }
+
+  .secao-formulario {
+    grid-row: 2;
+    padding: 32px 24px 48px;
+  }
+
+  .formulario-inscricao {
+    margin-top: 32px;
+  }
+
+  .aceite-termos {
+    margin-top: 32px;
+  }
+
+  .acoes-formulario {
+    margin-top: 40px;
+  }
+}
+
+/* Em telas estreitas, as ações ocupam toda a largura. */
+@media (max-width: 480px) {
+  .secao-formulario {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .acoes-formulario {
+    flex-direction: column;
+  }
+
+  .acoes-formulario button {
+    width: 100%;
+  }
 }
