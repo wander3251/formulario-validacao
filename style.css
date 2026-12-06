@@ -164,7 +164,9 @@ body {
 .campo-formulario .campo-invalido,
 .campo-formulario [aria-invalid="true"],
 .campo-formulario .campo-invalido:hover,
-.campo-formulario [aria-invalid="true"]:hover {
+.campo-formulario [aria-invalid="true"]:hover,
+.campo-formulario .campo-invalido:focus-visible,
+.campo-formulario [aria-invalid="true"]:focus-visible {
   border-color: var(--semantic-error);
 }
 
