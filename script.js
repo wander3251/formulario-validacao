@@ -160,4 +160,4 @@ document.getElementById("fazer-inscricao").addEventListener("click", validarForm
 document.getElementById("formulario-inscricao").addEventListener("submit", (evento) => {
   evento.preventDefault();
   validarFormulario();
-});
+});console.log("JavaScript carregado!");
