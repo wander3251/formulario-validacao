@@ -70,4 +70,4 @@ As verificações simuladas não substituem testes em navegador. A conferência 
 ## Integrantes
 
 - **Wanderson Campos Soares** — planejamento, configuração do ambiente, HTML, CSS, responsividade, integração e documentação. [GitHub](https://github.com/wander3251)
-- **Fernanda** — JavaScript, validações, mensagens de erro e testes das validações. [GitHub](https://github.com/JamillyBarbosa683)
+- **Jamilly Barbosa Pereira Rodrigues** — JavaScript, validações, mensagens de erro e testes das validações. [GitHub](https://github.com/JamillyBarbosa683)
