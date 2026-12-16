@@ -1,37 +1,73 @@
 # Formulário com Validação
 
-Projeto educacional do Desafio 2 do Programa Trilhas. O objetivo é construir um formulário de inscrição responsivo e praticar a validação de dados no navegador, tomando o layout do Figma como referência visual.
+Projeto educacional desenvolvido para o Desafio 2 do Programa Trilhas. A proposta é construir uma interface responsiva de inscrição a partir de uma referência no Figma e praticar HTML, CSS e validação de dados com JavaScript no navegador.
 
 **[Acessar a demonstração online](https://wander3251.github.io/formulario-validacao/)**
 
-O projeto está hospedado no GitHub Pages. Para abrir o formulário, acesse o link acima diretamente em um navegador com JavaScript habilitado. A publicação e o acesso à página, ao CSS, ao JavaScript e às imagens foram verificados por respostas HTTP 200.
+O projeto é estático, não possui backend, não armazena dados e não realiza inscrições reais. Para que as validações funcionem, o JavaScript deve estar habilitado no navegador.
 
-O formulário não possui backend, não armazena dados e não realiza inscrições reais. As validações dependem de JavaScript habilitado.
+## Objetivo educacional
 
-## Funcionalidades
+O desafio reúne práticas de estruturação semântica de formulários, estilização responsiva, eventos JavaScript e regras básicas de validação. O foco é exercitar a lógica no lado do cliente e a colaboração por Git, não implementar uma solução de cadastro em produção.
 
-- Campos de nome, data de nascimento, CPF, sexo, e-mail e telefone, além do aceite dos termos e condições.
-- Validação de telefone, e-mail, CPF e data de nascimento ao sair de cada campo.
-- Mensagens de erro abaixo dos campos, indicação visual e atualização durante a edição após a identificação de um erro.
-- Verificação conjunta dos quatro campos pelo botão **Fazer inscrição**, com foco no primeiro campo inválido. Não há envio de dados quando estão válidos.
-- Botão **Cancelar** para redefinir o formulário e limpar os estados de erro.
-- Interface com duas colunas em telas maiores e painel compacto acima do formulário em telas menores.
+## Tecnologias utilizadas
 
-## Tecnologias e estrutura
+- HTML5
+- CSS3
+- JavaScript puro
+- Google Fonts (Poppins)
+- Git e GitHub
+- GitHub Pages para a demonstração online
 
-O projeto utiliza HTML5 semântico, CSS3 e JavaScript puro, sem frameworks. A fonte Poppins é carregada pelo Google Fonts, com uma fonte sans-serif alternativa caso esteja indisponível.
+## Funcionalidades implementadas
+
+- Campos para nome completo, data de nascimento, CPF, sexo, e-mail, telefone e aceite dos termos.
+- Validação conjunta acionada pelo botão **Fazer inscrição** e por eventos `submit` do formulário.
+- Mensagens de erro visuais para os campos inválidos e atributo `aria-invalid` atualizado pelo JavaScript.
+- Foco no primeiro campo inválido, na ordem: nome, data, CPF, sexo, e-mail, telefone e termos.
+- Alerta quando os termos não foram aceitos e alerta de sucesso quando todos os critérios são atendidos.
+- Botão **Cancelar** do tipo `reset`, que restaura os valores originais dos controles do formulário.
+- Layout em duas colunas em telas maiores e painel institucional acima do formulário em telas menores.
+
+## Regras atuais de validação
+
+- **Nome:** exige ao menos três caracteres após remover espaços no início e no fim. Não verifica se há mais de um nome.
+- **Data de nascimento:** exige um valor não vazio que possa ser interpretado por `Date` e que não seja futuro. A implementação não confere separadamente a existência de cada dia do calendário; datas normalizadas pelo JavaScript podem ser aceitas.
+- **CPF:** remove todos os caracteres que não são dígitos, exige 11 dígitos, rejeita sequências repetidas e calcula os dois dígitos verificadores. Não consulta cadastros oficiais.
+- **Sexo:** exige que uma opção diferente da opção vazia inicial seja selecionada.
+- **E-mail:** usa uma expressão regular básica que exige texto antes e depois de `@` e ao menos um ponto após o domínio. Não confirma a existência da caixa postal nem cobre todos os formatos inválidos possíveis.
+- **Telefone:** remove todos os caracteres não numéricos e aceita o resultado com 10 ou 11 dígitos. Não valida DDD, operadora ou caracteres originalmente digitados.
+- **Termos:** exige que a caixa de seleção esteja marcada; quando não está, apresenta um alerta do navegador.
+
+Não há atributos HTML `required`; a validação depende do JavaScript. O envio nativo é impedido pelo listener de `submit` e não há envio de dados mesmo quando o formulário é válido.
+
+## Comportamento das validações
+
+As verificações não ocorrem durante a digitação nem ao sair de cada campo. Elas acontecem quando a pessoa clica em **Fazer inscrição** ou quando um evento `submit` é disparado. O listener de `submit` cobre submissões acionadas pelo teclado quando o navegador gera esse evento; a submissão implícita com Enter deve ser conferida manualmente nos navegadores-alvo, pois não há botão `type="submit"` no formulário.
+
+Para cada campo inválido, o script exibe ou cria uma mensagem, aplica a classe `campo-invalido` e define `aria-invalid="true"`. Quando uma nova validação considera o campo válido, a mensagem é ocultada e a classe é removida. O botão **Cancelar** apenas executa o reset nativo: não há listener para limpar mensagens, classes ou atributos de erro já exibidos.
+
+## Acessibilidade e responsividade
+
+- O formulário usa `main`, `section`, `header`, `fieldset`, `legend` e `label`.
+- Os campos de data, CPF, e-mail e telefone possuem regiões de erro associadas com `aria-describedby`; mensagens criadas dinamicamente para nome e sexo não recebem essa associação.
+- Os estados de foco visível e erro possuem tratamento em CSS.
+- As imagens institucionais possuem textos alternativos.
+- O layout usa CSS Grid, Flexbox e media queries para 1024 px, 768 px e 480 px.
+
+## Estrutura de diretórios
 
 ```text
 formulario-validacao/
-├── index.html                 # Estrutura e campos do formulário
-├── style.css                  # Estilos e responsividade
-├── script.js                  # Validações e mensagens
 ├── assets/
-│   ├── illustration.svg      # Ilustração institucional
-│   └── logo.png              # Logomarcas
+│   ├── illustration.svg            # Ilustração institucional
+│   └── logo.png                    # Logomarcas
 ├── referencias/
-│   ├── Desafio 2 - Trilhas 3.svg
-│   └── Ícones.svg
+│   ├── Desafio 2 - Trilhas 3.svg   # Referência visual
+│   └── Ícones.svg                  # Referência de ícones
+├── index.html                      # Estrutura do formulário
+├── style.css                       # Estilos, responsividade e estados visuais
+├── script.js                       # Validações, mensagens e alertas
 └── README.md
 ```
 
@@ -44,28 +80,25 @@ formulario-validacao/
    cd formulario-validacao
    ```
 
-2. Abra o arquivo `index.html` em um navegador com JavaScript habilitado. Não é necessário instalar dependências para executar o projeto.
-
-## Regras de validação
-
-- **Telefone:** aceita dígitos, parênteses, espaços e hífen; após remover a formatação, exige 10 ou 11 dígitos, incluindo o DDD. Caracteres não permitidos são rejeitados antes da contagem.
-- **E-mail:** exige um endereço completo, sem espaços, com parte local, `@` e domínio em formato válido. A existência da caixa postal não é consultada.
-- **CPF:** aceita 11 dígitos ou a formatação tradicional completa; rejeita sequências de dígitos iguais e confere os dois dígitos verificadores pelo módulo 11. Não consulta cadastros.
-- **Data de nascimento:** exige uma data existente no formato interno `AAAA-MM-DD`, considera anos bissextos e rejeita datas futuras usando a data local do dispositivo. Não há idade mínima ou máxima.
-
-As mensagens usam os elementos já presentes no HTML. O JavaScript controla `hidden`, a classe `campo-invalido` e `aria-invalid`; o CSS apresenta os estados de erro e foco. O formulário impede o envio nativo enquanto o JavaScript está ativo.
+2. Abra `index.html` em um navegador com JavaScript habilitado. Não há dependências para instalar nem etapa de compilação.
 
 ## Decisões de desenvolvimento
 
-HTML, estilos e lógica foram separados em arquivos próprios. As funções de validação são independentes e a apresentação dos erros é compartilhada entre os campos. A interface usa Grid e Flexbox; os ajustes para tablet e mobile são feitos por media queries. As imagens institucionais originais são utilizadas sem substituir o formulário pelo SVG de referência.
+HTML, estilos e lógica foram separados em arquivos próprios. A interface utiliza as imagens institucionais fornecidas e adapta o painel lateral para dispositivos menores. As mensagens de erro de nome e sexo são criadas pelo JavaScript quando necessárias; as dos demais campos já existem no HTML.
 
-O trabalho foi realizado em dupla com Git e branches: `feat/interface` para a interface e `feat/validacoes` para as validações, integradas à `main` por merges que preservam o histórico e a autoria. O Codex foi utilizado como ferramenta de apoio ao desenvolvimento e às verificações.
+## Colaboração
+
+O trabalho foi realizado em dupla, com uso de Git e branches. A branch `feat/interface` concentrou a interface e a responsividade; `feat/validacoes` concentrou as validações. As contribuições foram integradas à `main` por merges que preservam o histórico e a autoria.
+
+O Codex foi utilizado como ferramenta de apoio ao desenvolvimento e às verificações.
 
 ## Testes e limitações
 
-Foram executados 58 casos automatizados das funções: 9 de telefone, 10 de e-mail, 23 de CPF e 16 de data. Também foram exercitados, com elementos simulados, mensagens, validação conjunta, foco no primeiro erro, bloqueio do evento de envio e limpeza dos estados de erro. A sintaxe JavaScript foi verificada com `node --check`. Esses testes foram executados durante o desenvolvimento e não estão incluídos como suíte automatizada no repositório.
+Nesta versão, não há suíte de testes automatizados versionada nem configuração de testes no repositório. A verificação de sintaxe de `script.js` com `node --check` foi executada nesta revisão. Também foram executados, isoladamente, casos das funções de validação para telefone, e-mail, CPF e data de nascimento; esses casos confirmaram as regras e limitações descritas neste README.
 
-As verificações simuladas não substituem testes em navegador. A conferência manual da versão integrada, incluindo calendário nativo, Enter e reset, permanece pendente. Os testes não verificam a existência real de telefones, endereços de e-mail ou CPFs. Os textos de termos e política de privacidade são informativos e não apontam para documentos neste projeto.
+O README anterior mencionava 58 testes automatizados e simulações de interface. Eles são registros históricos de uma versão anterior e não podem ser reproduzidos a partir do estado atual do repositório, pois seus arquivos de teste não estão disponíveis.
+
+Permanecem pendentes testes manuais em navegador, incluindo o comportamento da tecla Enter, o reset após mensagens de erro, calendários nativos, leitores de tela e diferentes tamanhos de tela. Os alertas do navegador não substituem mensagens de erro associadas visualmente ao aceite dos termos. Os textos de Termos e Condições e Política de Privacidade são informativos e não apontam para documentos reais.
 
 ## Integrantes
 
